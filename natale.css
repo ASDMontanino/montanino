@@ -348,3 +348,60 @@ html.montanino-christmas .app-install-card{border-color:#d7ad6570}
     transition-duration:.01ms!important;
   }
 }
+
+/* Etichette stagionali e skin della PWA installata. */
+html.montanino-christmas .match-gallery-hero-inner::before{
+  content:"EDIZIONE SPECIALE · NATALE 2026";
+  display:inline-flex;margin:0 0 18px;padding:8px 11px;
+  border:1px solid #d7ad6580;background:#35151d99;color:#ffe7b0;
+  font:800 9px var(--body);letter-spacing:.18em;
+}
+html.montanino-christmas .push-title::after{
+  content:"SPECIALE FESTE";
+  display:block;margin-left:auto;padding:7px 9px;
+  border:1px solid #d7ad6570;background:#35151d;color:#ffe7b0;
+  font:800 8px var(--body);letter-spacing:.12em;white-space:nowrap;
+}
+@media(max-width:420px){
+  html.montanino-christmas .push-title::after{display:none}
+}
+@media(max-width:850px){
+  html.montanino-christmas .club-app-bar{
+    background:rgba(25,17,18,.98);border-bottom-color:#d7ad6566;
+  }
+  html.montanino-christmas .club-app-brand-text small,
+  html.montanino-christmas .club-app-season{color:var(--holiday-gold)}
+  html.montanino-christmas .club-app-menu-button{
+    border-color:#d7ad6570;background:#35151d;color:#fff4da;
+  }
+  html.montanino-christmas .club-app-tabs{
+    background:rgba(20,15,16,.99);border-top-color:#d7ad6570;
+  }
+  html.montanino-christmas .club-app-tab[aria-current]{
+    background:#a91f3528;color:var(--holiday-gold);
+  }
+  html.montanino-christmas .club-app-tab[aria-current]::before{background:var(--holiday-gold)}
+  html.montanino-christmas .club-app-home{
+    background:
+      radial-gradient(ellipse at 82% 11%,#8e382d80,transparent 63%),
+      linear-gradient(145deg,#183c28 0%,#151a15 60%,#35131c 100%);
+  }
+  html.montanino-christmas .club-app-home::before{
+    content:"SPECIALE NATALE · MONTANINO";
+    display:inline-flex;margin:0 0 16px;padding:7px 9px;
+    border:1px solid #d7ad6570;background:#35151d99;color:#ffe7b0;
+    font:800 8px 'DM Sans',Arial,sans-serif;letter-spacing:.13em;
+  }
+  html.montanino-christmas .club-app-eyebrow,
+  html.montanino-christmas .club-app-links span{color:var(--holiday-gold)}
+  html.montanino-christmas .club-app-eyebrow::before{background:var(--holiday-red);box-shadow:0 0 12px #e45d5d88}
+  html.montanino-christmas .club-app-home h1 span{color:var(--holiday-gold)}
+  html.montanino-christmas .club-app-match-card,
+  html.montanino-christmas .club-app-links a{
+    border-color:#d7ad6555;background:#171a15ed;color:#fff7e8;
+  }
+  html.montanino-christmas .club-app-match-card--next{
+    border-color:#d7ad65a8;background:#5b1b2aab;
+  }
+  html.montanino-christmas .club-app-match-card small{color:var(--holiday-gold)}
+}
