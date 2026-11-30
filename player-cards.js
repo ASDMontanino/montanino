@@ -29,7 +29,7 @@
   }
   function urlFor(value, supabaseUrl) {
     const file = String(value || '').trim();
-    if (/^sb:montanino-card-[0-9a-f]{32}\.webp$/i.test(file) && supabaseUrl)
+    if (/^sb:montanino-card-[0-9a-f]{32}\.(?:webp|png)$/i.test(file) && supabaseUrl)
       return supabaseUrl.replace(/\/$/, '') + '/storage/v1/object/public/montanino-partite/' + encodeURIComponent(file.slice(3));
     if (/^assets\/img\/cards\/[a-z-]+\.webp$/i.test(file)) return file;
     return '';
