@@ -12,8 +12,42 @@
       document.documentElement.classList.add('montanino-christmas');
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#101710');
 
+      const applySeasonalImages = () => {
+        const version = '20261201-hat-edits';
+        const holidayImage = (source) => {
+          const cleanSource = String(source || '').split(/[?#]/, 1)[0];
+          const fileName = cleanSource.split('/').pop() || '';
+          let match = fileName.match(/^(rosa-0[1-8])\\.(?:png|webp)$/i);
+          if (match) return 'assets/img/natale-2026/' + match[1].toLowerCase() + '-natale.webp?v=' + version;
+          match = fileName.match(/^(staff-0[1-8])\\.webp$/i);
+          if (match) return 'assets/img/natale-2026/' + match[1].toLowerCase() + '-natale.webp?v=' + version;
+          if (fileName.toLowerCase() === 'identita-hero.webp') return 'assets/img/natale-2026/rosa-04-natale.webp?v=' + version;
+          return null;
+        };
+        const refreshImages = () => {
+          document.querySelectorAll('img[src]').forEach(image => {
+            const seasonalSource = holidayImage(image.getAttribute('src'));
+            if (seasonalSource && image.getAttribute('src') !== seasonalSource) {
+              image.removeAttribute('srcset');
+              image.setAttribute('src', seasonalSource);
+            }
+          });
+          document.querySelectorAll('.holiday-hat').forEach(hat => hat.remove());
+        };
+        refreshImages();
+        if (typeof MutationObserver === 'function') {
+          const imageObserver = new MutationObserver(refreshImages);
+          imageObserver.observe(document.documentElement, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+            attributeFilter: ['src']
+          });
+        }
+      };
+
       const applySeasonalCopy = () => {
-      const title = document.querySelector('#hero-title');
+      applySeasonalImages();\n      const title = document.querySelector('#hero-title');
       if (title) {
         const firstLine = document.createElement('span');
         firstLine.textContent = 'IL NATALE';
