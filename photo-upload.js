@@ -20,8 +20,8 @@
   drop.addEventListener('dragleave',()=>drop.classList.remove('dragging'));
   drop.addEventListener('drop',event=>{event.preventDefault();drop.classList.remove('dragging');choose(event.dataTransfer.files);});
 
-  async function webp(file){
-    let source,objectURL;
+  async function webp(file,preserveTransparency=false){
+    let source,objectURL,canvas;
     try{
       if(window.createImageBitmap){
         try{source=await createImageBitmap(file,{imageOrientation:'from-image'});}
@@ -39,17 +39,25 @@
       const w=source.naturalWidth||source.width,h=source.naturalHeight||source.height;
       if(!w||!h)throw Error('Dimensioni non riconosciute');
       const ratio=Math.min(1,2560/Math.max(w,h));
-      const canvas=document.createElement('canvas');
+      canvas=document.createElement('canvas');
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
       const ctx=canvas.getContext('2d');
       if(!ctx)throw Error('Impossibile elaborare questa immagine');
       ctx.imageSmoothingQuality='high';ctx.drawImage(source,0,0,canvas.width,canvas.height);
-      const result=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.84));
-      canvas.width=canvas.height=0;
-      if(!result||result.type!=='image/webp')throw Error('Il browser non supporta la conversione WebP');
-      if(result.size>10*1024*1024)throw Error('Foto ancora troppo grande dopo la compressione');
-      return result;
+      const encode=(type,quality)=>new Promise(resolve=>{
+        try{canvas.toBlob(resolve,type,quality);}catch(_){resolve(null);}
+      });
+      let blob=await encode('image/webp',.84),extension='webp',contentType='image/webp';
+      if(!blob||blob.type!=='image/webp'){
+        contentType=preserveTransparency?'image/png':'image/jpeg';
+        extension=preserveTransparency?'png':'jpg';
+        blob=await encode(contentType,preserveTransparency?undefined:.88);
+        if(!blob||blob.type!==contentType)throw Error('Il browser non riesce a convertire questa immagine in un formato supportato.');
+      }
+      if(blob.size>10*1024*1024)throw Error('Foto ancora troppo grande dopo la conversione');
+      return {blob,extension,contentType};
     }finally{
+      if(canvas)canvas.width=canvas.height=0;
       if(source?.close)source.close();
       if(objectURL)URL.revokeObjectURL(objectURL);
     }
@@ -106,8 +114,8 @@
     inputs.forEach(input=>input.disabled=true);admin.beginUpload();
     if(statusText)statusText.textContent='Caricamento foto…';
     try{
-      const blob=await webp(file),name=(isCard?'montanino-card-':'montanino-')+await fileHash(file)+'.webp';
-      const {error}=await admin.client().storage.from('montanino-partite').upload(name,blob,{contentType:'image/webp',cacheControl:'31536000',upsert:false});
+      const converted=await webp(file,isCard),name=(isCard?'montanino-card-':'montanino-')+await fileHash(file)+'.'+converted.extension;
+      const {error}=await admin.client().storage.from('montanino-partite').upload(name,converted.blob,{contentType:converted.contentType,cacheControl:'31536000',upsert:false});
       if(error&&!duplicate(error)){
         if(/bucket.not.found|does not exist|not found|row.level.security|permission.denied|unauthoriz/i.test(error.message||''))throw Error('Configurazione caricamento foto non disponibile.');
         throw Error(error.message||'Errore caricamento');
@@ -140,10 +148,9 @@
       for(const f of files){
         status.textContent='Foto '+(done+1)+' di '+files.length+': '+f.name;
         try{
-          const name='montanino-'+await fileHash(f)+'.webp',ref='sb:'+name,key=match+'|'+ref;
+          const converted=await webp(f),name='montanino-'+await fileHash(f)+'.'+converted.extension,ref='sb:'+name,key=match+'|'+ref;
           if(existing.has(key)){skipped++;continue;}
-          const blob=await webp(f);
-          const {error}=await admin.client().storage.from('montanino-partite').upload(name,blob,{contentType:'image/webp',cacheControl:'31536000',upsert:false});
+          const {error}=await admin.client().storage.from('montanino-partite').upload(name,converted.blob,{contentType:converted.contentType,cacheControl:'31536000',upsert:false});
           if(error&&!duplicate(error)){
             if(/bucket.not.found|does not exist|not found|row.level.security|permission.denied|unauthoriz/i.test(error.message||'')){
               throw Error('Completa prima la configurazione FOTO_STORAGE_SETUP.sql nel SQL Editor di Supabase.');
@@ -151,7 +158,7 @@
             throw Error(error.message||'Errore caricamento');
           }
           admin.add({partita:match,file:ref,didascalia:''});
-          existing.add(key);added++;thumb(blob);
+          existing.add(key);added++;thumb(converted.blob);
         }catch(error){
           errors.push(f.name+': '+error.message);
           if(/configurazione FOTO_STORAGE_SETUP/.test(error.message||''))break;
