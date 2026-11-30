@@ -603,3 +603,21 @@ html.montanino-christmas .club-app-home::before{letter-spacing:.16em}
   html.montanino-christmas .hero-heading-wrap { margin-top: 28px; }
   html.montanino-christmas .hero-art { height: 350px; }
 }
+
+
+/* Allinea i copricapi ai capelli: posizione e inclinazione calibrate
+   separatamente sui tre volti della foto frontale. */
+html.montanino-christmas .holiday-hat--one{
+  left:12%;top:17%;transform:rotate(3deg);
+}
+html.montanino-christmas .holiday-hat--two{
+  left:43%;top:16%;transform:rotate(1deg);
+}
+html.montanino-christmas .holiday-hat--three{
+  left:75%;top:18%;transform:rotate(5deg);
+}
+@media(max-width:850px){
+  html.montanino-christmas .holiday-hat--one{left:12%;top:17%;transform:rotate(3deg)}
+  html.montanino-christmas .holiday-hat--two{left:43%;top:16%;transform:rotate(1deg)}
+  html.montanino-christmas .holiday-hat--three{left:75%;top:18%;transform:rotate(5deg)}
+}
