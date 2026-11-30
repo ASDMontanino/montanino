@@ -12,6 +12,7 @@
       document.documentElement.classList.add('montanino-christmas');
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#101710');
 
+      const applySeasonalCopy = () => {
       const title = document.querySelector('#hero-title');
       if (title) {
         const firstLine = document.createElement('span');
@@ -49,6 +50,12 @@
             return [word, separator];
           }));
         });
+      }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applySeasonalCopy, { once: true });
+      } else {
+        applySeasonalCopy();
       }
     }
   } catch (_) { /* La grafica ordinaria resta disponibile se il fuso non è leggibile. */ }
