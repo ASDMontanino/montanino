@@ -13,7 +13,7 @@
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#101710');
 
       const applySeasonalImages = () => {
-        const version = '20261201-hat-edits';
+        const version = '20261201-staff-swap1';
         const holidayImage = (source) => {
           const cleanSource = String(source || '').split(/[?#]/, 1)[0];
           const fileName = cleanSource.split('/').pop() || '';
