@@ -405,3 +405,156 @@ html.montanino-christmas .push-title::after{
   }
   html.montanino-christmas .club-app-match-card small{color:var(--holiday-gold)}
 }
+
+/* Edizione festiva immersiva: neve, cappellini e segni grafici. */
+html.montanino-christmas::before,
+html.montanino-christmas::after,
+html.montanino-christmas body::before{
+  content:"";position:fixed;inset:-25vh 0 0;pointer-events:none;
+}
+html.montanino-christmas::before{
+  z-index:245;opacity:.68;
+  background:
+    radial-gradient(3px 3px at 28px 37px,#fff 98%,transparent 100%),
+    radial-gradient(2px 2px at 88px 114px,#fffdf5 98%,transparent 100%),
+    radial-gradient(2px 2px at 155px 62px,#fff 98%,transparent 100%),
+    radial-gradient(3px 3px at 206px 171px,#fffdf5 98%,transparent 100%);
+  background-size:240px 220px;
+  animation:montanino-snow-fall 10s linear infinite;
+}
+html.montanino-christmas::after{
+  z-index:244;opacity:.48;
+  background:
+    radial-gradient(1.5px 1.5px at 43px 75px,#fff 98%,transparent 100%),
+    radial-gradient(2px 2px at 130px 18px,#fffdf5 98%,transparent 100%),
+    radial-gradient(1px 1px at 196px 125px,#fff 98%,transparent 100%);
+  background-size:280px 190px;
+  animation:montanino-snow-fall 17s linear infinite reverse;
+}
+html.montanino-christmas body::before{
+  z-index:243;opacity:.32;
+  background:
+    radial-gradient(4px 4px at 75px 95px,#fff 98%,transparent 100%),
+    radial-gradient(3px 3px at 190px 31px,#fffdf5 98%,transparent 100%);
+  background-size:330px 260px;
+  animation:montanino-snow-fall 23s linear infinite;
+}
+@keyframes montanino-snow-fall{
+  from{background-position:0 -12vh}
+  to{background-position:55px 100vh}
+}
+html.montanino-christmas .header::before{
+  height:10px;
+  background:
+    radial-gradient(circle,#fff4c2 0 3px,transparent 4px) 0 1px/48px 9px repeat-x,
+    radial-gradient(circle,#cf3448 0 3px,transparent 4px) 24px 1px/48px 9px repeat-x,
+    linear-gradient(90deg,transparent,#d8aa5c99 6%,#d8aa5c99 94%,transparent) 0 0/100% 1px no-repeat;
+  filter:drop-shadow(0 1px 7px #f0ca7890);
+}
+html.montanino-christmas .brand{position:relative}
+html.montanino-christmas .brand::after,
+html.montanino-christmas .club-app-brand::after{
+  content:"";position:absolute;z-index:5;pointer-events:none;
+  width:47px;height:39px;left:15px;top:-13px;
+  background:url("assets/img/cappellino-natale.svg") center/contain no-repeat;
+  transform:rotate(-12deg);
+  filter:drop-shadow(0 3px 4px #0009);
+}
+html.montanino-christmas .club-app-brand{position:relative}
+html.montanino-christmas .intro-content{position:relative}
+html.montanino-christmas .intro-content::after{
+  content:"";position:absolute;top:49px;left:calc(50% + 13px);z-index:4;
+  width:76px;height:62px;pointer-events:none;
+  background:url("assets/img/cappellino-natale.svg") center/contain no-repeat;
+  transform:rotate(14deg);
+  filter:drop-shadow(0 4px 5px #0009);
+}
+html.montanino-christmas .photo-front::after{z-index:1}
+html.montanino-christmas .holiday-hat{
+  position:absolute;z-index:3;width:clamp(48px,6.2vw,86px);height:auto;aspect-ratio:180/150;
+  pointer-events:none;background:url("assets/img/cappellino-natale.svg") center/contain no-repeat;
+  filter:drop-shadow(0 4px 5px #0009);
+}
+html.montanino-christmas .holiday-hat--one{left:13%;top:20%;transform:rotate(-22deg)}
+html.montanino-christmas .holiday-hat--two{left:43%;top:17%;transform:rotate(-6deg)}
+html.montanino-christmas .holiday-hat--three{left:75%;top:21%;transform:rotate(15deg)}
+html.montanino-christmas .gallery-hero-crest::after{
+  content:"";position:absolute;top:8%;right:22%;z-index:3;
+  width:clamp(105px,13vw,190px);aspect-ratio:180/150;
+  background:url("assets/img/cappellino-natale.svg") center/contain no-repeat;
+  transform:rotate(18deg);filter:drop-shadow(0 6px 7px #0009);
+}
+html.montanino-christmas .hero{
+  min-height:clamp(740px,88vh,980px);
+  background:
+    radial-gradient(ellipse at 76% 28%,#9f263c5c,transparent 43%),
+    radial-gradient(ellipse at 15% 88%,#1b6243a3,transparent 44%),
+    linear-gradient(125deg,#07110d 0%,#10291b 45%,#3c111c 100%);
+}
+html.montanino-christmas .hero::after{opacity:.75}
+html.montanino-christmas .hero-copy::before{
+  content:"✦  EDIZIONE SPECIALE · BUONE FESTE  ✦";
+  padding:11px 15px;background:linear-gradient(100deg,#5b1424,#9e1d34);
+  border:1px solid #f4d38a;border-radius:999px;color:#fff3d2;
+  box-shadow:0 8px 30px #0006,0 0 25px #edc36b22;
+}
+html.montanino-christmas .hero-copy::after{
+  content:"❄";right:11%;top:9%;color:#fff5d6;
+  text-shadow:0 0 35px #fff8c8b3;
+}
+html.montanino-christmas .hero-heading-wrap{max-width:100%}
+html.montanino-christmas .hero h1{font-size:clamp(76px,8.5vw,156px);letter-spacing:-.035em}
+html.montanino-christmas .hero h1>span{color:#fff5df}
+html.montanino-christmas .hero h1>span:nth-of-type(2){color:#f1ca78}
+html.montanino-christmas .hero-period{color:#fff4da}
+html.montanino-christmas .hero-description{font-size:clamp(15px,1.2vw,18px);max-width:480px}
+html.montanino-christmas .art-stamp{
+  top:8%;left:8%;font-size:clamp(26px,3.5vw,45px);
+  border-radius:4px;outline:1px solid #f0ca7860;outline-offset:5px;
+}
+html.montanino-christmas .marquee{
+  padding:4px 0;background:linear-gradient(100deg,#5d1424,#a91f35 48%,#5d1424);
+  box-shadow:0 10px 35px #0005;
+}
+html.montanino-christmas .marquee-set{gap:34px;padding-top:14px;padding-bottom:14px}
+html.montanino-christmas .marquee-set span{font-size:clamp(22px,2.3vw,31px);color:#fff2d4}
+html.montanino-christmas .marquee-set i{font-size:20px;color:#f5d17d}
+html.montanino-christmas .section-heading h2,
+html.montanino-christmas .gallery-section-top h2{ text-shadow:0 10px 35px #0008}
+html.montanino-christmas .match-card,
+html.montanino-christmas .table-box,
+html.montanino-christmas .staff-card,
+html.montanino-christmas .roster-card,
+html.montanino-christmas .sponsor-inner{
+  box-shadow:0 15px 38px #0005,inset 0 0 0 1px #f0ca781b;
+}
+html.montanino-christmas .match-card{border-radius:18px}
+html.montanino-christmas .table-box,
+html.montanino-christmas .calendar-archive-filters{border-radius:16px;overflow:hidden}
+html.montanino-christmas .gallery-photo-card{border-radius:12px}
+html.montanino-christmas .gallery-filter-label select,
+html.montanino-christmas .push-page label,
+html.montanino-christmas .push-page .push-status{border-radius:12px}
+html.montanino-christmas .footer{position:relative;overflow:hidden}
+html.montanino-christmas .footer::before{
+  content:"";position:absolute;left:-4%;right:-4%;top:-1px;height:28px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0,#255438 0 52%,transparent 53%) 0 0/76px 34px repeat-x;
+}
+html.montanino-christmas .club-app-home::before{letter-spacing:.16em}
+@media(max-width:850px){
+  html.montanino-christmas .hero{min-height:780px}
+  html.montanino-christmas .hero h1{font-size:clamp(69px,12vw,108px)}
+  html.montanino-christmas .holiday-hat{width:clamp(42px,8vw,70px)}
+}
+@media(max-width:560px){
+  html.montanino-christmas .hero{min-height:770px}
+  html.montanino-christmas .hero h1{font-size:clamp(65px,14vw,89px)}
+  html.montanino-christmas .hero-copy::before{white-space:nowrap;font-size:7px;letter-spacing:.12em}
+  html.montanino-christmas .holiday-hat{width:12vw;min-width:36px}
+  html.montanino-christmas .holiday-hat--one{left:13%;top:20%}
+  html.montanino-christmas .holiday-hat--two{left:43%;top:17%}
+  html.montanino-christmas .holiday-hat--three{left:75%;top:21%}
+}
+@media(prefers-reduced-motion:reduce){
+  html.montanino-christmas::before,html.montanino-christmas::after,html.montanino-christmas body::before{animation:none}
+}
