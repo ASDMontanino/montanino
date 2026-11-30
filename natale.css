@@ -558,3 +558,48 @@ html.montanino-christmas .club-app-home::before{letter-spacing:.16em}
 @media(prefers-reduced-motion:reduce){
   html.montanino-christmas::before,html.montanino-christmas::after,html.montanino-christmas body::before{animation:none}
 }
+
+
+/* Seasonal responsive pass: keep the festive composition legible at every
+   viewport while preserving the original photographs and their overlays. */
+@media (min-width: 1800px) {
+  html.montanino-christmas .hero h1 { font-size: clamp(128px, 7.4vw, 170px); }
+  html.montanino-christmas .hero-description { max-width: min(500px, 88%); }
+  html.montanino-christmas .art-stamp { font-size: clamp(34px, 2.4vw, 46px); }
+  html.montanino-christmas .holiday-hat { width: clamp(68px, 5.2vw, 94px); }
+}
+@media (min-width: 1200px) and (max-width: 1799px) {
+  html.montanino-christmas .hero h1 { font-size: clamp(88px, 8vw, 145px); }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  html.montanino-christmas .hero { min-height: 740px; }
+  html.montanino-christmas .hero-copy { padding-top: clamp(34px, 5vh, 52px); padding-bottom: 28px; }
+  html.montanino-christmas .hero-heading-wrap { padding-top: 30px; }
+  html.montanino-christmas .hero-description { margin-top: 18px; }
+  html.montanino-christmas .hero-actions { margin-top: 19px; }
+  html.montanino-christmas .hero-bottom { padding-top: 22px; }
+}
+@media (min-width: 851px) and (max-width: 1000px) {
+  html.montanino-christmas .hero { min-height: 900px; }
+  html.montanino-christmas .hero-copy { min-height: 510px; padding-top: 62px; }
+  html.montanino-christmas .hero h1 { max-width: 100%; font-size: clamp(76px, 9.4vw, 106px); white-space: normal; }
+  html.montanino-christmas .hero-art { height: 430px; }
+  html.montanino-christmas .art-stamp { font-size: clamp(26px, 3.5vw, 36px); }
+}
+@media (max-width: 560px) {
+  html.montanino-christmas .hero-copy::before {
+    max-width: calc(100vw - 40px); white-space: normal; line-height: 1.35;
+  }
+}
+@media (max-width: 360px) {
+  html.montanino-christmas .hero h1 { font-size: 61px; }
+  html.montanino-christmas .hero-description { max-width: 100%; font-size: 12px; }
+  html.montanino-christmas .art-stamp { font-size: 15px; padding: 9px 10px; }
+  html.montanino-christmas .hero-copy::before { max-width: calc(100vw - 32px); left: 16px; font-size: 7px; }
+}
+@media (max-width: 850px) and (orientation: landscape) and (max-height: 520px) {
+  html.montanino-christmas .hero { min-height: 720px; }
+  html.montanino-christmas .hero-copy { min-height: 405px; padding-top: 38px; }
+  html.montanino-christmas .hero-heading-wrap { margin-top: 28px; }
+  html.montanino-christmas .hero-art { height: 350px; }
+}
