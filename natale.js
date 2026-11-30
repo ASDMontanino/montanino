@@ -22,6 +22,7 @@
           match = fileName.match(/^(staff-0[1-8])\.webp$/i);
           if (match) return 'assets/img/natale-2026/' + match[1].toLowerCase() + '-natale.webp?v=' + version;
           if (fileName.toLowerCase() === 'identita-hero.webp') return 'assets/img/natale-2026/rosa-04-natale.webp?v=' + version;
+          if (fileName.toLowerCase() === 'stemma.webp') return 'assets/img/natale-2026/stemma-natale.webp?v=' + version;
           return null;
         };
         const refreshImages = () => {
@@ -35,6 +36,9 @@
           document.querySelectorAll('.holiday-hat').forEach(hat => hat.remove());
         };
         refreshImages();
+        document.querySelectorAll('link[rel="icon"]').forEach(icon => {
+          icon.href = 'assets/img/natale-2026/stemma-natale.webp?v=' + version;
+        });
         if (typeof MutationObserver === 'function') {
           const imageObserver = new MutationObserver(refreshImages);
           imageObserver.observe(document.documentElement, {
