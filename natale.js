@@ -17,9 +17,9 @@
         const holidayImage = (source) => {
           const cleanSource = String(source || '').split(/[?#]/, 1)[0];
           const fileName = cleanSource.split('/').pop() || '';
-          let match = fileName.match(/^(rosa-0[1-8])\\.(?:png|webp)$/i);
+          let match = fileName.match(/^(rosa-0[1-8])\.(?:png|webp)$/i);
           if (match) return 'assets/img/natale-2026/' + match[1].toLowerCase() + '-natale.webp?v=' + version;
-          match = fileName.match(/^(staff-0[1-8])\\.webp$/i);
+          match = fileName.match(/^(staff-0[1-8])\.webp$/i);
           if (match) return 'assets/img/natale-2026/' + match[1].toLowerCase() + '-natale.webp?v=' + version;
           if (fileName.toLowerCase() === 'identita-hero.webp') return 'assets/img/natale-2026/rosa-04-natale.webp?v=' + version;
           return null;
@@ -47,7 +47,8 @@
       };
 
       const applySeasonalCopy = () => {
-      applySeasonalImages();\n      const title = document.querySelector('#hero-title');
+      applySeasonalImages();
+      const title = document.querySelector('#hero-title');
       if (title) {
         const firstLine = document.createElement('span');
         firstLine.textContent = 'IL NATALE';
