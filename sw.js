@@ -1,7 +1,7 @@
 /* A.S.D. Montanino — PWA. Dati Supabase e area admin sempre online. */
 importScripts('./push-route.js?v=20261109-tap');
 
-const CACHE_NAME = 'montanino-shell-20261130-christmas';
+const CACHE_NAME = 'montanino-shell-20261201-christmas-plus';
 const SHELL = [
   './index.html',
   './galleria.html',
@@ -17,8 +17,8 @@ const SHELL = [
   './manifest-admin.json',
   './assets/icons/montanino-admin.svg',
   './style.css',
-  './natale.css?v=20261201-1',
-  './natale.js?v=20261201-1',
+  './natale.css?v=20261201-2',
+  './natale.js?v=20261201-2',
   './galleria.css',
   './pwa.css',
   './pwa.js',
@@ -54,7 +54,8 @@ const SHELL = [
   './galleria.js',
   './assets/icons/montanino-192.png',
   './assets/icons/montanino-512.webp',
-  './assets/img/stemma.webp'
+  './assets/img/stemma.webp',
+  './assets/img/cappellino-natale.svg'
 ];
 
 self.addEventListener('install', event => {
