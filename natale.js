@@ -11,6 +11,45 @@
     if (seasonal || preview) {
       document.documentElement.classList.add('montanino-christmas');
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#101710');
+
+      const title = document.querySelector('#hero-title');
+      if (title) {
+        const firstLine = document.createElement('span');
+        firstLine.textContent = 'IL NATALE';
+        const secondLine = document.createElement('span');
+        secondLine.textContent = 'È MONTANINO';
+        const period = document.createElement('span');
+        period.className = 'hero-period';
+        period.textContent = '.';
+        secondLine.append(period);
+        title.replaceChildren(firstLine, document.createElement('br'), secondLine);
+      }
+      const pretitle = document.querySelector('.hero-pretitle');
+      if (pretitle) pretitle.textContent = 'FESTE INSIEME, UNA SOLA FAMIGLIA.';
+      const description = document.querySelector('.hero-description');
+      if (description) description.textContent = 'Il calore della nostra maglia, la magia delle feste. Dal campo alla nostra gente, il Natale è biancoverde.';
+      const seasonLink = document.querySelector('.hero-actions .btn-lime');
+      if (seasonLink) seasonLink.childNodes[0].textContent = 'VIVI IL NATALE ';
+      const teamLink = document.querySelector('.hero-actions .text-link');
+      if (teamLink) teamLink.childNodes[0].textContent = 'SCOPRI LA SQUADRA ';
+      const corner = document.querySelector('.art-corner-label');
+      if (corner) corner.textContent = 'BUONE FESTE · FORZA MONTANINO';
+
+      const marquee = document.querySelector('.marquee');
+      if (marquee) {
+        marquee.setAttribute('aria-label', 'Natale biancoverde: una squadra, una famiglia. Buone feste dal Montanino.');
+        const phrases = ['NATALE BIANCOVERDE', 'UNA SQUADRA, UNA FAMIGLIA', 'BUONE FESTE DAL MONTANINO', 'LA MAGIA DI STARE INSIEME'];
+        marquee.querySelectorAll('.marquee-set').forEach(set => {
+          set.replaceChildren(...phrases.flatMap((phrase, index) => {
+            const word = document.createElement('span');
+            word.textContent = phrase;
+            const separator = document.createElement('i');
+            separator.setAttribute('aria-hidden', 'true');
+            separator.textContent = '✦';
+            return [word, separator];
+          }));
+        });
+      }
     }
   } catch (_) { /* La grafica ordinaria resta disponibile se il fuso non è leggibile. */ }
 })();
