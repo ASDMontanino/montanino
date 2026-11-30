@@ -621,3 +621,8 @@ html.montanino-christmas .holiday-hat--three{
   html.montanino-christmas .holiday-hat--two{left:43%;top:16%;transform:rotate(1deg)}
   html.montanino-christmas .holiday-hat--three{left:75%;top:18%;transform:rotate(5deg)}
 }
+
+/* Il cappellino è già integrato nel file dello stemma natalizio. */
+html.montanino-christmas .brand::after,
+html.montanino-christmas .club-app-brand::after,
+html.montanino-christmas .intro-content::after{display:none!important}
