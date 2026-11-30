@@ -1,7 +1,7 @@
 /* A.S.D. Montanino — PWA. Dati Supabase e area admin sempre online. */
 importScripts('./push-route.js?v=20261109-tap');
 
-const CACHE_NAME = 'montanino-shell-20261201-christmas-plus-3';
+const CACHE_NAME = 'montanino-shell-20261201-christmas-plus-4';
 const SHELL = [
   './index.html',
   './galleria.html',
@@ -17,7 +17,7 @@ const SHELL = [
   './manifest-admin.json',
   './assets/icons/montanino-admin.svg',
   './style.css',
-  './natale.css?v=20261201-3',
+  './natale.css?v=20261201-4',
   './natale.js?v=20261201-3',
   './galleria.css',
   './pwa.css',
