@@ -61,7 +61,7 @@
     <section class="editor-panel" data-editor-panel="sponsor" hidden><div class="section-head"><h2>SPONSOR & SOCIAL</h2><p>I nuovi link saranno visibili online dopo il salvataggio. Per i loghi, inserisci il nome del file già caricato in <code>assets/img</code>.</p></div><div class="surface pad"><div class="block-head"><h3>SPONSOR</h3><button type="button" id="add-sponsor" class="btn-add">+ SPONSOR</button></div><div id="sponsors-editor-list" class="entity-list"></div><h3 class="social-heading">CANALI SOCIAL</h3><div class="form-grid"><label>Instagram<input id="social-instagram" type="url" placeholder="https://www.instagram.com/..."></label><label>Facebook<input id="social-facebook" type="url" placeholder="https://www.facebook.com/..."></label><label>TikTok<input id="social-tiktok" type="url" placeholder="https://www.tiktok.com/@..."></label></div></div></section>
     <section class="editor-panel" data-editor-panel="galleria" hidden><div class="section-head"><h2>GALLERIA DELLE PARTITE</h2><p>Carica automaticamente nuove foto o gestisci quelle già registrate: galleria e carosello Home si aggiorneranno insieme.</p></div>
 <div class="surface pad gallery-uploader">
-  <div class="block-head"><div><h3>CARICAMENTO AUTOMATICO FOTO</h3><p>Scegli una partita, seleziona fino a 60 fotografie: saranno compresse in WebP e pubblicate senza passare da GitHub.</p></div></div>
+  <div class="block-head"><div><h3>CARICAMENTO AUTOMATICO FOTO</h3><p>Scegli una partita, seleziona fino a 60 fotografie: saranno convertite in WebP; se il browser non lo supporta, useremo JPG (PNG per le carte trasparenti).</p></div></div>
   <div class="form-grid two">
     <label>Partita<select id="gallery-upload-match" aria-label="Partita per il caricamento fotografico"></select></label>
     <label>Fotografie (JPG, PNG, WebP)<input id="gallery-upload-files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
@@ -73,7 +73,7 @@
   </div>
   <div class="gallery-upload-actions">
     <button id="gallery-upload-start" type="button" class="btn-primary">OTTIMIZZA E PUBBLICA →</button>
-    <span class="hint">Conversione WebP 84%; senza filtri o ritagli. Dimensione massima: 2560 px sul lato lungo.</span>
+    <span class="hint">WebP 84% con ripiego automatico in JPG; PNG per mantenere la trasparenza delle carte. Lato lungo massimo: 2560 px.</span>
   </div>
   <progress id="gallery-upload-progress" max="100" value="0" hidden></progress>
   <p id="gallery-upload-status" role="status" aria-live="polite">Pronto per il caricamento.</p>
