@@ -1,0 +1,350 @@
+/* Speciale feste A.S.D. Montanino · attivo 1 dicembre 2026 – 6 gennaio 2027 */
+html.montanino-christmas{
+  color-scheme:dark;
+  --black:#07100d;
+  --dark:#0a1712;
+  --forest:#0d2419;
+  --forest2:#153a2a;
+  --green:#a91f35;
+  --green-light:#f0ca78;
+  --white:#fff7e8;
+  --muted:#c3b79e;
+  --line:rgba(239,202,120,.22);
+  --holiday-red:#a91f35;
+  --holiday-deep:#551522;
+  --holiday-gold:#f0ca78;
+  --holiday-cream:#fff7e8;
+}
+html.montanino-christmas body{
+  background:
+    radial-gradient(ellipse at 6% 10%,rgba(29,95,60,.25),transparent 30rem),
+    radial-gradient(ellipse at 94% 38%,rgba(110,25,38,.15),transparent 34rem),
+    #07100d;
+  color:var(--holiday-cream);
+}
+html.montanino-christmas ::selection{background:var(--holiday-gold);color:#24130d}
+html.montanino-christmas button:focus-visible,
+html.montanino-christmas a:focus-visible{outline-color:var(--holiday-gold)}
+html.montanino-christmas .skip-link{background:var(--holiday-gold);color:#28180d}
+html.montanino-christmas .intro{
+  background:
+    radial-gradient(circle at 50% 46%,rgba(31,99,61,.8),transparent 31%),
+    radial-gradient(circle at 50% 50%,#3b111b 0%,#160c11 61%,#060a08 100%);
+}
+html.montanino-christmas .intro-ring{border-color:#f0ca7880;box-shadow:0 0 90px #f0ca781c,inset 0 0 80px #f0ca7810}
+html.montanino-christmas .intro-ring:before{border-color:#f0ca7840}
+html.montanino-christmas .intro-kicker,
+html.montanino-christmas .brand-name>span,
+html.montanino-christmas .edition-number,
+html.montanino-christmas .hero-pretitle,
+html.montanino-christmas .eyebrow,
+html.montanino-christmas .gallery-eyebrow{color:var(--holiday-gold)}
+html.montanino-christmas .scroll-progress{background:var(--holiday-gold);box-shadow:0 0 13px #f0ca78a8}
+html.montanino-christmas .header{
+  position:sticky;
+  background:rgba(8,17,13,.95);
+  border-bottom-color:#f0ca7845;
+  box-shadow:0 8px 34px #0004;
+}
+html.montanino-christmas .header::before{
+  content:"";
+  position:absolute;
+  top:0;left:var(--pad);right:var(--pad);
+  height:8px;
+  pointer-events:none;
+  background:
+    radial-gradient(circle,#f7d48a 0 2px,transparent 3px) 0 1px/42px 8px repeat-x,
+    linear-gradient(90deg,transparent,#d8aa5c88 8%,#d8aa5c88 92%,transparent) 0 0/100% 1px no-repeat;
+  filter:drop-shadow(0 0 5px #f0ca7870);
+}
+html.montanino-christmas .nav-link{color:#e0d7c7}
+html.montanino-christmas .nav-link:hover,
+html.montanino-christmas .nav-link.is-current{color:var(--holiday-gold)}
+html.montanino-christmas .nav-link:after{background:var(--holiday-gold)}
+html.montanino-christmas .nav-instagram,
+html.montanino-christmas .nav-gallery{border-color:#d7ad6580;background:#28171a;color:#ffe7b1}
+html.montanino-christmas .nav-instagram:hover,
+html.montanino-christmas .nav-gallery:hover,
+html.montanino-christmas .nav-gallery.is-current{background:var(--holiday-red);color:#fff7e8}
+html.montanino-christmas .menu-toggle{border-color:#d7ad6566}
+html.montanino-christmas .hero{
+  background:
+    radial-gradient(ellipse at 78% 35%,#8e382d50,transparent 42%),
+    radial-gradient(ellipse at 20% 92%,#17482e80,transparent 49%),
+    linear-gradient(118deg,#09130f 0%,#10271a 52%,#31121a 100%);
+}
+html.montanino-christmas .hero::after{
+  content:"";
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  opacity:.48;
+  background:
+    radial-gradient(2px 2px at 8% 15%,#fff9 98%,transparent),
+    radial-gradient(1.5px 1.5px at 22% 39%,#fff8 98%,transparent),
+    radial-gradient(2px 2px at 31% 8%,#fff8 98%,transparent),
+    radial-gradient(1px 1px at 43% 62%,#fff9 98%,transparent),
+    radial-gradient(2px 2px at 57% 24%,#fff8 98%,transparent),
+    radial-gradient(1.5px 1.5px at 68% 76%,#fff8 98%,transparent),
+    radial-gradient(2px 2px at 82% 12%,#fff9 98%,transparent),
+    radial-gradient(1px 1px at 93% 47%,#fff8 98%,transparent);
+}
+html.montanino-christmas .hero-aurora{
+  opacity:.72;
+  background:
+    radial-gradient(ellipse at 72% 37%,#c17e4d38,transparent 37%),
+    radial-gradient(ellipse at 45% 73%,#1b674433,transparent 48%);
+}
+html.montanino-christmas .hero-grid{
+  opacity:.12;
+  background-image:linear-gradient(90deg,transparent 98%,#f0ca782b 98%),linear-gradient(transparent 98%,#f0ca7820 98%);
+}
+html.montanino-christmas .hero-giant{color:#f0ca7808}
+html.montanino-christmas .hero-copy::before{
+  content:"SPECIALE NATALE · 2026";
+  display:inline-flex;align-items:center;gap:9px;
+  position:absolute;top:clamp(24px,3.3vw,48px);left:var(--pad);
+  padding:9px 13px;border:1px solid #f0ca7880;border-radius:2px;
+  background:#35151d99;color:#ffe7b0;
+  font:800 10px var(--body);letter-spacing:.2em;
+  box-shadow:0 5px 25px #0003;
+}
+html.montanino-christmas .hero-copy::after{
+  content:"✦";
+  position:absolute;right:7%;top:7%;color:#f0ca78b5;
+  font:normal clamp(42px,7vw,90px)/1 Georgia,serif;
+  text-shadow:0 0 34px #f0ca7866;
+}
+html.montanino-christmas .hero-edition{color:#ead7af}
+html.montanino-christmas .edition-line{background:var(--holiday-red)}
+html.montanino-christmas .hero h1>span{color:var(--holiday-cream)}
+html.montanino-christmas .hero-period{color:var(--holiday-gold)}
+html.montanino-christmas .hero-description{color:#e2d8c8}
+html.montanino-christmas .hero-bottom{color:#d1bd91}
+html.montanino-christmas .hero-line{background:#f0ca7880}
+html.montanino-christmas .hero-art{border-left-color:#f0ca782b}
+html.montanino-christmas .art-stripes{
+  background:repeating-linear-gradient(90deg,#102719 0 14%,#fff0d9 14% 18%,#6f1727 18% 31%,#fff0d9 31% 34%,#123b24 34% 47%);
+  opacity:.3;
+}
+html.montanino-christmas .art-photo{border-color:#f0ca7880;box-shadow:0 22px 80px #000a}
+html.montanino-christmas .art-stamp{
+  border-color:var(--holiday-gold);color:#ffe7b0;background:#6019299c;
+  mix-blend-mode:normal;box-shadow:0 8px 30px #0005;
+}
+html.montanino-christmas .art-side-label,
+html.montanino-christmas .art-corner-label{color:#ffe4ad}
+html.montanino-christmas .btn-lime{
+  background:var(--holiday-red);color:#fff8eb;
+  box-shadow:0 8px 25px #791b2d55;border:1px solid #f0ca7880;
+}
+html.montanino-christmas .btn-lime:hover{background:#c33348;color:#fff}
+html.montanino-christmas .text-link{color:#ffe8b8}
+html.montanino-christmas .text-link:hover{color:var(--holiday-gold)}
+html.montanino-christmas .marquee{
+  background:linear-gradient(100deg,#681626,#a91f35 48%,#651825);
+  color:#fff0cf;border-top:1px solid #f0ca7880;border-bottom:1px solid #f0ca7880;
+}
+html.montanino-christmas .marquee-set i{color:var(--holiday-gold)}
+html.montanino-christmas .section{position:relative}
+html.montanino-christmas .section-matches{
+  background:linear-gradient(180deg,#0b1712,#10251a 52%,#0a1712);
+}
+html.montanino-christmas .section-calendar,
+html.montanino-christmas .section-stats{background:linear-gradient(160deg,#241219,#110f0d 48%,#101c15)}
+html.montanino-christmas .section-standings,
+html.montanino-christmas .section-staff{background:linear-gradient(180deg,#09150f,#10261a)}
+html.montanino-christmas .section-roster,
+html.montanino-christmas .section-sponsors{background:linear-gradient(145deg,#11251a,#1b1116 65%,#101910)}
+html.montanino-christmas .section-home-gallery{
+  background:linear-gradient(160deg,#481620 0%,#1e1415 46%,#0b1b13 100%);
+  border-color:#d7ad6570;
+}
+html.montanino-christmas .section h2 span,
+html.montanino-christmas .story-text h2 span,
+html.montanino-christmas .section-home-gallery h2 span{color:var(--holiday-gold)}
+html.montanino-christmas .heading-aside,
+html.montanino-christmas .table-foot{color:#c8b99d}
+html.montanino-christmas .eyebrow-dot,
+html.montanino-christmas .live-dot{background:var(--holiday-red);box-shadow:0 0 14px #e45d5d88}
+html.montanino-christmas .match-card{
+  border-color:#d6ad6570;
+  background:
+    radial-gradient(circle at 88% 10%,#b12a3a24,transparent 39%),
+    linear-gradient(135deg,#17271c,#121613 72%,#27131a);
+  box-shadow:inset 0 0 0 1px #fff1;
+}
+html.montanino-christmas .match-card:before{background:repeating-linear-gradient(111deg,transparent 0 97px,#f0ca7808 98px 100px)}
+html.montanino-christmas .match-card:after{border-color:#f0ca7828;box-shadow:0 0 0 48px #f0ca7808}
+html.montanino-christmas .match-last{background:radial-gradient(circle at 90% 0%,#9d273c55,transparent 45%),linear-gradient(135deg,#1a281d,#171114)}
+html.montanino-christmas .match-label,
+html.montanino-christmas .match-kind{color:var(--holiday-gold)}
+html.montanino-christmas .match-date,
+html.montanino-christmas .match-footer{color:#d5c4a3}
+html.montanino-christmas .vs-badge,
+html.montanino-christmas .ft-badge,
+html.montanino-christmas .arrow-chip{border-color:#e8c476;color:#ffe5ae;background:#3a1720}
+html.montanino-christmas .last-score{color:var(--holiday-cream)}
+html.montanino-christmas .countdown{border-color:#f0ca7870;background:#251a12}
+html.montanino-christmas .match-notice{border-color:#d8b46d55;background:#1b1711;color:#d9c8a9}
+html.montanino-christmas .match-notice a{color:var(--holiday-gold)}
+html.montanino-christmas .table-box,
+html.montanino-christmas .calendar-archive-filters,
+html.montanino-christmas .calendar-card,
+html.montanino-christmas .calendar-item{
+  border-color:#d7ad6560;background-color:#171b15;
+}
+html.montanino-christmas .table-caption{color:#ffe7b1}
+html.montanino-christmas .table-caption span:last-child{color:#d2b77b}
+html.montanino-christmas .standings-art{
+  background:radial-gradient(ellipse at center,#275b3d 0%,#1b2d20 48%,#211319 100%);
+  border-color:#d7ad6570;
+}
+html.montanino-christmas .standings-stripes{opacity:.2}
+html.montanino-christmas .standings-art strong{color:var(--holiday-gold)}
+html.montanino-christmas .roster-card{
+  border:1px solid #d7ad6580;
+  box-shadow:inset 0 0 0 3px #f0ca7814,0 8px 24px #0005;
+}
+html.montanino-christmas .roster-card:hover{box-shadow:0 20px 50px #a91f3538,inset 0 0 0 3px #f0ca7833}
+html.montanino-christmas .roster-card::after{border-color:#f0ca78}
+html.montanino-christmas .stat-highlight,
+html.montanino-christmas .stats-table-shell,
+html.montanino-christmas .staff-card,
+html.montanino-christmas .sponsor-inner,
+html.montanino-christmas .sponsor-wordmark{
+  border-color:#d7ad6555;background-color:#171a15;
+}
+html.montanino-christmas .stat-highlight strong,
+html.montanino-christmas .player-stat-table .player-mvp-cell,
+html.montanino-christmas .stats-player-hint,
+html.montanino-christmas .stats-player-open:hover .stats-player-name{color:var(--holiday-gold)}
+html.montanino-christmas .social-section{
+  background:
+    radial-gradient(ellipse at 80% 30%,#8b263246,transparent 45%),
+    linear-gradient(120deg,#0b1d13,#31131b 72%,#0b1610);
+}
+html.montanino-christmas .social-section h2 span{color:var(--holiday-gold)}
+html.montanino-christmas .social-section p:not(.eyebrow){color:#e1d5c2}
+html.montanino-christmas .social-channel,
+html.montanino-christmas .social-channel-link{border-color:#d7ad6570;background:#171a15}
+html.montanino-christmas .social-channel-link:hover{background:#5e1928}
+html.montanino-christmas .story-banner{
+  background:linear-gradient(110deg,#183d29 0%,#211318 68%,#0b1711);
+}
+html.montanino-christmas .story-banner:after{
+  background:linear-gradient(90deg,transparent 12%,#101710 58%,transparent);
+}
+html.montanino-christmas .story-text p:not(.eyebrow){color:#e3d7c4}
+html.montanino-christmas .story-script{color:#f0ca780c}
+html.montanino-christmas .footer,
+html.montanino-christmas .gallery-footer{
+  background:linear-gradient(100deg,#090f0b,#241117 55%,#09130d);
+  border-top:1px solid #d7ad6560;
+}
+html.montanino-christmas .footer-brand span,
+html.montanino-christmas .footer-links a,
+html.montanino-christmas .footer-bottom{color:#d4c4a7}
+html.montanino-christmas .footer-links a:hover,
+html.montanino-christmas .footer-bottom>a{color:var(--holiday-gold)}
+html.montanino-christmas .player-profile-panel{
+  border-color:#d7ad65;background:linear-gradient(145deg,#213a29,#171717 65%,#3b1720);
+}
+html.montanino-christmas .player-profile-kicker,
+html.montanino-christmas .player-profile-history-title{color:var(--holiday-gold)}
+html.montanino-christmas .player-profile-stat,
+html.montanino-christmas .player-profile-match{border-color:#d7ad6540;background:#0b120f}
+html.montanino-christmas .player-profile-tag--mvp{border-color:#edc46c;background:#473516;color:#fff0c3}
+html.montanino-christmas .calendar-archive-filters input,
+html.montanino-christmas .calendar-archive-filters select{border-color:#d7ad6555;background:#111913;color:#fff7e8}
+html.montanino-christmas .calendar-reset-filters{border-color:#d7ad6555;color:#eadbbf}
+html.montanino-christmas .calendar-reset-filters:hover{border-color:var(--holiday-gold);color:var(--holiday-gold)}
+html.montanino-christmas .home-gallery-arrows button{border-color:#d7ad6570;background:#29171b;color:#ffe9bc}
+html.montanino-christmas .home-gallery-arrows button:hover:not(:disabled){background:#802035}
+html.montanino-christmas .home-gallery-all,
+html.montanino-christmas .home-gallery-card-label small,
+html.montanino-christmas #home-gallery-counter{color:var(--holiday-gold)}
+html.montanino-christmas .home-gallery-card{border-color:#d7ad6580}
+html.montanino-christmas .match-report-cta,
+html.montanino-christmas .calendar-future-toggle{border-color:#d7ad6570;color:#ffe7b1}
+html.montanino-christmas .match-report-cta:hover,
+html.montanino-christmas .calendar-future-toggle:hover{background:#711c2d}
+html.montanino-christmas .match-gallery-page{
+  background:
+    radial-gradient(ellipse at 9% 15%,#1b593b38,transparent 36rem),
+    #0b110d;
+}
+html.montanino-christmas .match-gallery-hero{
+  background:
+    radial-gradient(circle at 78% 27%,#a91f3548,transparent 35%),
+    radial-gradient(circle at 34% 95%,#28634275,transparent 48%),
+    linear-gradient(125deg,#09130e,#13261a 52%,#28141a);
+  border-bottom-color:#d7ad6570;
+}
+html.montanino-christmas .match-gallery-hero::before{
+  background:
+    radial-gradient(2px 2px at 12% 19%,#fff9 98%,transparent),
+    radial-gradient(1.5px 1.5px at 33% 63%,#fff8 98%,transparent),
+    radial-gradient(2px 2px at 61% 26%,#fff8 98%,transparent),
+    radial-gradient(1px 1px at 85% 71%,#fff8 98%,transparent);
+  opacity:.65;
+}
+html.montanino-christmas .match-gallery-hero h1 em{color:var(--holiday-gold)}
+html.montanino-christmas .gallery-hero-crest{opacity:.2;filter:drop-shadow(0 15px 45px #000)}
+html.montanino-christmas .gallery-hero-bottom{color:#f0ca78}
+html.montanino-christmas .match-gallery-content{background:linear-gradient(180deg,#0c1711,#1e1415 52%,#0b1711)}
+html.montanino-christmas .gallery-section-top h2 span{color:var(--holiday-gold)}
+html.montanino-christmas .gallery-filter-label{color:var(--holiday-gold)}
+html.montanino-christmas .gallery-filter-label select{
+  border-color:#d7ad6570;background:#151a15;color:#fff7e8;
+}
+html.montanino-christmas .gallery-group-head{border-bottom-color:#d7ad6555}
+html.montanino-christmas .gallery-group-kicker,
+html.montanino-christmas .gallery-back-link,
+html.montanino-christmas .gallery-bottom-back{color:var(--holiday-gold)}
+html.montanino-christmas .gallery-group-date,
+html.montanino-christmas .gallery-message{color:#d0c2a7}
+html.montanino-christmas .gallery-photo-card{
+  border-color:#d7ad6575;
+  box-shadow:0 8px 28px #0005;
+}
+html.montanino-christmas .gallery-photo-card:focus-visible{outline-color:var(--holiday-gold)}
+html.montanino-christmas .gallery-empty{
+  border-color:#d7ad6575;
+  background:radial-gradient(circle at 80% 10%,#57202b,#14251a 62%);
+}
+html.montanino-christmas .gallery-empty-symbol{color:var(--holiday-gold)}
+html.montanino-christmas .gallery-empty p{color:#e1d5c2}
+html.montanino-christmas .gallery-lightbox{background:#090d0bf5}
+html.montanino-christmas .gallery-lightbox button{border-color:#d7ad65;background:#541827;color:#fff0cc}
+html.montanino-christmas .gallery-lightbox button:hover{background:#9c243a}
+html.montanino-christmas .push-page .push-back{color:var(--holiday-gold)}
+html.montanino-christmas .push-page .push-status{border-left-color:var(--holiday-gold);background:#171812}
+html.montanino-christmas .push-page fieldset>label,
+html.montanino-christmas .push-page .push-pilot{border-color:#d7ad6555;background:#171a15}
+html.montanino-christmas .push-page input{accent-color:var(--holiday-red)}
+html.montanino-christmas .push-page .push-secondary{border-color:#d7ad6555}
+html.montanino-christmas .push-page .btn-lime{background:var(--holiday-red);color:#fff8eb}
+html.montanino-christmas .app-bottom-nav,
+html.montanino-christmas .app-topbar,
+html.montanino-christmas .app-toolbar{
+  border-color:#d7ad6555;
+}
+html.montanino-christmas .app-bottom-nav a[aria-current="page"],
+html.montanino-christmas .app-bottom-nav button[aria-current="page"]{color:var(--holiday-gold)}
+html.montanino-christmas .app-install-card{border-color:#d7ad6570}
+@media(max-width:850px){
+  html.montanino-christmas .header::before{left:var(--pad);right:var(--pad)}
+  html.montanino-christmas .hero-copy::before{top:22px;font-size:9px}
+  html.montanino-christmas .hero-copy::after{right:5%;top:4%;font-size:48px}
+  html.montanino-christmas .story-banner:after{background:linear-gradient(180deg,transparent 35%,#101710 78%)}
+}
+@media(max-width:560px){
+  html.montanino-christmas .hero-copy::before{left:var(--pad);top:17px;padding:7px 9px;font-size:8px;letter-spacing:.14em}
+  html.montanino-christmas .hero-copy::after{right:7%;top:3%;font-size:40px}
+  html.montanino-christmas .art-stamp{font-size:19px;padding:10px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+  html.montanino-christmas *,html.montanino-christmas *::before,html.montanino-christmas *::after{
+    scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
