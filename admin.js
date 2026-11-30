@@ -293,7 +293,7 @@
     menu.value=selectedPlayer?.nome||current||'';
   }
   function isSafePhotoFile(file){
-    return /^sb:montanino-[0-9a-f]{32}\.webp$/.test(file)||(/^[\p{L}\p{N}][\p{L}\p{N} _().-]*\.(?:jpe?g|png|webp|avif)$/iu.test(file)&&!file.includes('..'));
+    return /^sb:montanino-[0-9a-f]{32}\.(?:webp|jpe?g|png)$/.test(file)||(/^[\p{L}\p{N}][\p{L}\p{N} _().-]*\.(?:jpe?g|png|webp|avif)$/iu.test(file)&&!file.includes('..'));
   }
   function matchPhotoRow(data={}){
     const row=makeRow($('match-gallery-list'),'match-gallery-row');
@@ -449,7 +449,7 @@
   }
   function playerPhotoUrl(value){
     const file=String(value||'').trim();
-    if(/^sb:montanino-[0-9a-f]{32}\.webp$/i.test(file)&&conf.url)return conf.url.replace(/\/$/,'')+'/storage/v1/object/public/montanino-partite/'+encodeURIComponent(file.slice(3));
+    if(/^sb:montanino-[0-9a-f]{32}\.(?:webp|jpe?g|png)$/i.test(file)&&conf.url)return conf.url.replace(/\/$/,'')+'/storage/v1/object/public/montanino-partite/'+encodeURIComponent(file.slice(3));
     if(/^assets\/img\/[\p{L}\p{N} _().-]+\.(?:jpe?g|png|webp|avif)$/iu.test(file)&&!file.includes('..'))return file;
     return '';
   }
