@@ -18,6 +18,27 @@
     a.hidden = false;
   }
 
+  // Stato rosa: in home mostriamo solo chi è in dubbio, infortunato o indisponibile.
+  const availabilityBox = $('availability-compact');
+  const availabilityList = $('availability-list');
+  if (availabilityBox && availabilityList) {
+    const statusLabels = { doubtful: 'IN DUBBIO', injured: 'INFORTUNATO', unavailable: 'INDISPONIBILE' };
+    const unavailable = (Array.isArray(SITE_DATA.giocatori) ? SITE_DATA.giocatori : [])
+      .filter(player => statusLabels[player.disponibilita]);
+    if (unavailable.length) {
+      availabilityList.replaceChildren();
+      unavailable.forEach(player => {
+        const item = document.createElement('li');
+        const name = document.createElement('span'); name.className = 'availability-player'; name.textContent = player.nome || 'Giocatore';
+        const status = document.createElement('span'); status.className = 'availability-status availability-status--' + player.disponibilita; status.textContent = statusLabels[player.disponibilita];
+        item.append(name, status); availabilityList.append(item);
+      });
+      const count = $('availability-count');
+      if (count) count.textContent = String(unavailable.length).padStart(2, '0');
+      availabilityBox.hidden = false;
+    }
+  }
+
   const last = SITE_DATA.ultimoRisultato || {};
   set('last-home', last.casa || 'MONTANINO');
   set('last-away', last.ospite || 'DA DEFINIRE');

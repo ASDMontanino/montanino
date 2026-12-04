@@ -626,3 +626,7 @@ html.montanino-christmas .holiday-hat--three{
 html.montanino-christmas .brand::after,
 html.montanino-christmas .club-app-brand::after,
 html.montanino-christmas .intro-content::after{display:none!important}
+
+html.montanino-christmas .availability-compact{border-color:rgba(245,207,120,.32);background:rgba(40,20,17,.34);border-radius:12px}
+html.montanino-christmas .availability-compact-heading{color:#ffe7b0}
+html.montanino-christmas .availability-pulse{background:#e5b64e;box-shadow:0 0 11px #e5b64e99}

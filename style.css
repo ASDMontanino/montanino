@@ -804,3 +804,16 @@ body.player-profile-open{overflow:hidden}
 @supports (padding: max(0px)) {
   .header { padding-left: max(var(--pad), env(safe-area-inset-left)); padding-right: max(var(--pad), env(safe-area-inset-right)); }
 }
+
+/* Disponibilità rosa: riepilogo essenziale dentro la scheda della prossima gara. */
+.availability-compact{margin-top:20px;padding:12px 14px;border:1px solid rgba(141,225,158,.2);border-radius:8px;background:rgba(4,17,10,.5)}
+.availability-compact[hidden]{display:none}
+.availability-compact-heading{display:flex;align-items:center;gap:8px;color:#b9efc6;font-size:10px;letter-spacing:.13em}
+.availability-pulse{width:7px;height:7px;border-radius:50%;background:#e8bc5c;box-shadow:0 0 10px #e8bc5c80}
+.availability-count{margin-left:auto;color:rgba(236,246,238,.5);font-variant-numeric:tabular-nums}
+.availability-list{display:flex;flex-wrap:wrap;gap:7px 15px;list-style:none;padding:0;margin:9px 0 0}
+.availability-list li{display:flex;align-items:center;gap:7px;min-width:0;font-size:12px}
+.availability-player{color:#f3faf5;font-weight:700}
+.availability-status{color:#eac76f;font-size:9px;font-weight:800;letter-spacing:.07em;white-space:nowrap}
+.availability-status--injured,.availability-status--unavailable{color:#ffaaa0}
+@media(max-width:600px){.availability-compact{margin-top:15px;padding:10px 11px}.availability-list{gap:7px 12px}.availability-list li{font-size:11px}}

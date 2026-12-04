@@ -424,6 +424,7 @@
     const name=inp(p.nome||'','text','nome','Nome e cognome');name.setAttribute('aria-label','Nome giocatore');r.append(name);
     const number=inp(p.numero??'','number','numero','Numero');number.min=0;number.max=99;number.setAttribute('aria-label','Numero maglia');r.append(number);
     r.append(pick(p.ruolo||'Centrocampista',[['Portiere','Portiere'],['Difensore','Difensore'],['Centrocampista','Centrocampista'],['Attaccante','Attaccante']],'ruolo'));
+    const availability=pick(p.disponibilita||'available',[['available','Disponibile'],['doubtful','In dubbio'],['injured','Infortunato'],['unavailable','Indisponibile']],'disponibilita');availability.setAttribute('aria-label','Disponibilità del giocatore');r.append(availability);
     const photo=el('div','player-photo-control');
     const preview=el('span','player-photo-preview');
     const photoUrl=playerPhotoUrl(p.foto);
@@ -572,7 +573,7 @@
   function sponsorRow(s={}){const r=makeRow($('sponsors-editor-list'),'sponsor-entity');
     r.append(inp(s.nome||'','text','nome','Nome sponsor'),inp(s.categoria||'Partner ufficiale','text','categoria','Categoria'),inp(s.logo||'','text','logo','logo.png (assets/img)'),inp(s.sito||'','url','sito','https://...'),del());}
   function captureOther(){
-    draft.giocatori=arr('players-list').map(r=>({nome:read(r,'nome'),numero:read(r,'numero')===''?null:Number(read(r,'numero')),ruolo:read(r,'ruolo'),...(read(r,'foto')?{foto:read(r,'foto')}:{}) ,...(read(r,'carta')?{carta:read(r,'carta')}:{})})).filter(p=>p.nome);
+    draft.giocatori=arr('players-list').map(r=>({nome:read(r,'nome'),numero:read(r,'numero')===''?null:Number(read(r,'numero')),ruolo:read(r,'ruolo'),...(read(r,'disponibilita')&&read(r,'disponibilita')!=='available'?{disponibilita:read(r,'disponibilita')}:{}) ,...(read(r,'foto')?{foto:read(r,'foto')}:{}) ,...(read(r,'carta')?{carta:read(r,'carta')}:{})})).filter(p=>p.nome);
     if(new Set(draft.giocatori.map(p=>C.normalize(p.nome))).size!==draft.giocatori.length)throw Error('La rosa contiene due giocatori con lo stesso nome.');
     for(const p of draft.giocatori)if(p.foto&&!playerPhotoUrl(p.foto))throw Error('Foto profilo non valida per '+p.nome+'. Carica una foto dal pannello oppure usa un file valido in assets/img.');
     for(const p of draft.giocatori)if(p.carta&&!playerCardUrl(p.carta))throw Error('Carta da gioco non valida per '+p.nome+'. Carica una carta dal pannello o usa una carta predefinita.');

@@ -139,3 +139,9 @@
 
 /* I titolari si assegnano direttamente alle posizioni sul campo. */
 #starters-list[hidden]{display:none!important}
+
+/* Disponibilità giocatori: controllo compatto accanto al ruolo. */
+#players-list .player-entity{grid-template-columns:minmax(150px,1.1fr) 64px minmax(120px,.8fr) minmax(140px,.8fr) minmax(170px,1fr) minmax(180px,1fr) 36px}
+#players-list .player-entity>[data-field=disponibilita]{min-width:0;margin:0;padding:9px 8px;font-size:12px}
+@media(max-width:900px){#players-list .player-entity{grid-template-columns:minmax(0,1.2fr) 64px minmax(120px,.9fr) minmax(135px,.9fr) 36px}#players-list .player-entity>[data-field=disponibilita]{grid-column:1/4}#players-list .player-entity .player-photo-control{grid-column:1/4}#players-list .player-entity .player-card-control{grid-column:1/4}}
+@media(max-width:540px){#players-list .player-entity{grid-template-columns:minmax(0,1fr) 36px}#players-list .player-entity>[data-field=nome],#players-list .player-entity>[data-field=numero],#players-list .player-entity>[data-field=ruolo],#players-list .player-entity>[data-field=disponibilita],#players-list .player-entity>.player-photo-control,#players-list .player-entity>.player-card-control{grid-column:1}#players-list .player-entity>.delete-row{grid-column:2;grid-row:1}}
