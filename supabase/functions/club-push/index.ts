@@ -7,7 +7,7 @@ const allowedOrigin = Deno.env.get("CLUB_PUSH_ORIGIN") || "https://asdmontanino.
 const appScope = new URL("/montanino/", allowedOrigin);
 const vapidSubject = Deno.env.get("CLUB_PUSH_VAPID_SUBJECT") || appScope.href;
 const appRoute = /^(?:index\.html#partita-[AR]\d{2}|galleria\.html\?partita=[AR]\d{2}|notifiche\.html\?prova=1)$/;
-const categories = new Set(["calendar", "result", "photos"]);
+const categories = new Set(["calendar", "result", "photos", "lineup"]);
 
 type VapidKeys = { publicKey: string; privateKey: string };
 
@@ -83,7 +83,7 @@ async function send(db: ReturnType<typeof database>, job: Job, keys: VapidKeys) 
       }, JSON.stringify(payload), {
         vapidDetails: { subject: vapidSubject, ...keys },
         TTL: job.ttl,
-        urgency: tag.startsWith("calendar-") || tag === "pilot-welcome" ? "high" : "normal",
+        urgency: tag.startsWith("calendar-") || tag.startsWith("lineup-") || tag === "pilot-welcome" ? "high" : "normal",
         topic,
       });
       const headers = new Headers(request.headers);

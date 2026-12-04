@@ -1,13 +1,13 @@
 /* A.S.D. Montanino — PWA. Dati Supabase e area admin sempre online. */
 importScripts('./push-route.js?v=20261109-tap');
 
-const CACHE_NAME = 'montanino-shell-20261204-availability';
+const CACHE_NAME = 'montanino-shell-20261204-official-lineup';
 const SHELL = [
   './index.html',
   './galleria.html',
   './notifiche.html',
   './notifiche.css',
-  './notifiche.js',
+  './notifiche.js?v=20261204-official-lineup',
   './push-route.js?v=20261109-tap',
   './pull-refresh.css?v=20261109',
   './pull-refresh.js?v=20261109',
@@ -25,7 +25,7 @@ const SHELL = [
   './app-ui.css',
   './app-ui.js',
   './data.js',
-  './tabellini.js',
+  './tabellini.js?v=20261204-official-lineup',
   './config.js',
   './site-common.js',
   './site-loader.js?v=20261204-availability-both',

@@ -322,7 +322,7 @@
     $('match-notes').value=d.note||'';
     refreshMvpChoices(d.mvp||'');
     $('match-mvp-photo').value=d.mvpFoto||'';
-    $('match-complete').checked=!!d.datiCompleti;$('events-complete').checked=!!d.eventiCompleti;
+    $('match-complete').checked=!!d.datiCompleti;$('events-complete').checked=!!d.eventiCompleti;$('match-lineup-official').checked=!!d.formazioneUfficiale;
     $('starters-list').replaceChildren();
     hideStarterRows();
     const assigned=C.assignFormation($('match-module').value,C.list(d.titolari),rosterNow(),true);
@@ -363,7 +363,18 @@
       if(p.numero!==null&&(!Number.isInteger(p.numero)||p.numero<0||p.numero>99))throw Error('Numero maglia non valido.');
     }
     const complete=$('match-complete').checked,eventsComplete=$('events-complete').checked;
+    const lineupOfficial=$('match-lineup-official').checked;
+    const wasLineupOfficial=!!(draft.dettagliPartite||{})[activeMatchId]?.formazioneUfficiale;
     const hasResult=home!==''&&away!=='';
+    if(lineupOfficial&&!wasLineupOfficial){
+      const lineupDate=$('match-date').value;
+      const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      if(!lineupDate||lineupDate<today)throw Error('La formazione ufficiale si può pubblicare soltanto per una partita futura o di oggi.');
+      if(hasResult)throw Error('La formazione ufficiale si può pubblicare soltanto prima del risultato finale.');
+      if(titolari.length!==11)throw Error('Per pubblicare la formazione ufficiale servono 11 titolari.');
+      const keeper=titolari.find(p=>p.posizione==='P1');
+      if(!keeper||C.roleCode(findPlayer(keeper.nome)?.ruolo)!=='P')throw Error('Nella posizione P1 devi selezionare un portiere della rosa.');
+    }
     if((complete||eventsComplete)&&!hasResult)throw Error('Per confermare una sezione serve un risultato finale.');
     if(complete){
       if(titolari.length!==11)throw Error('Per confermare la formazione servono 11 titolari.');
@@ -401,7 +412,7 @@
     m.casa=$('match-home').value.trim();m.ospite=$('match-away').value.trim();
     if(!m.casa||!m.ospite)throw Error('Inserisci entrambe le squadre.');
     m.golCasa=hasResult?Number(home):null;m.golOspite=hasResult?Number(away):null;
-    (draft.dettagliPartite ||= {})[activeMatchId]={...((draft.dettagliPartite||{})[activeMatchId]||{}),modulo:$('match-module').value,titolari,panchina,eventi:events,note:$('match-notes').value.trim(),datiCompleti:complete,eventiCompleti:eventsComplete,mvp,mvpFoto};
+    (draft.dettagliPartite ||= {})[activeMatchId]={...((draft.dettagliPartite||{})[activeMatchId]||{}),modulo:$('match-module').value,titolari,panchina,eventi:events,note:$('match-notes').value.trim(),datiCompleti:complete,eventiCompleti:eventsComplete,formazioneUfficiale:lineupOfficial,mvp,mvpFoto};
   }
   function updateStatsPreview(){
     const box=$('admin-stats-preview');if(!box)return;
