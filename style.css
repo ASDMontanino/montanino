@@ -817,3 +817,12 @@ body.player-profile-open{overflow:hidden}
 .availability-status{color:#eac76f;font-size:9px;font-weight:800;letter-spacing:.07em;white-space:nowrap}
 .availability-status--injured,.availability-status--unavailable{color:#ffaaa0}
 @media(max-width:600px){.availability-compact{margin-top:15px;padding:10px 11px}.availability-list{gap:7px 12px}.availability-list li{font-size:11px}}
+
+/* Intestazioni statistiche ordinabili */
+.player-stat-table th{padding:0;}
+.player-stat-table .stats-sort-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 12px;border:0;background:transparent;color:inherit;font:inherit;font-weight:800;letter-spacing:inherit;text-transform:inherit;white-space:nowrap;cursor:pointer;transition:color .18s ease,background .18s ease;}
+.player-stat-table .stats-sort-button:hover,.player-stat-table .stats-sort-button:focus-visible,.player-stat-table .stats-sort-button.is-active{color:#a0ffc1;}
+.player-stat-table .stats-sort-button:focus-visible{outline:2px solid #a0ffc1;outline-offset:-3px;border-radius:4px;}
+.player-stat-table .stats-sort-indicator{display:inline-block;min-width:1em;font-size:.85em;opacity:.72;}
+.player-stat-table .stats-sort-button.is-active .stats-sort-indicator{opacity:1;}
+@media (max-width:600px){.player-stat-table .stats-sort-button{min-height:42px;padding-inline:9px;}}

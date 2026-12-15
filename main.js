@@ -574,13 +574,41 @@
     if(event.shiftKey&&document.activeElement===focusable[0]){event.preventDefault();focusable[focusable.length-1].focus();}
     else if(!event.shiftKey&&document.activeElement===focusable[focusable.length-1]){event.preventDefault();focusable[0].focus();}
   });
-  function renderStats(order='gol'){
+  let statsSortKey='gol';
+  let statsSortDirection=-1;
+  const statsSortLabels={numero:'#',nome:'giocatore',ruolo:'ruolo',presenze:'presenze',gol:'gol',assist:'assist',gialli:'gialli',rossi:'rossi',mvp:'MVP'};
+  function updateStatsSortControls(){
+    document.querySelectorAll('.player-stat-table [data-stats-sort]').forEach(button=>{
+      const active=button.dataset.statsSort===statsSortKey;
+      const header=button.closest('th');
+      const indicator=button.querySelector('.stats-sort-indicator');
+      if(header)header.setAttribute('aria-sort',active?(statsSortDirection===1?'ascending':'descending'):'none');
+      button.classList.toggle('is-active',active);
+      if(indicator)indicator.textContent=active?(statsSortDirection===1?'↑':'↓'):'↕';
+      const nextDirection=active?-statsSortDirection:1;
+      button.setAttribute('aria-label',`Ordina per ${statsSortLabels[button.dataset.statsSort]} in ordine ${nextDirection===1?'crescente':'decrescente'}`);
+    });
+  }
+  function renderStats(){
     if(!statsBody)return;
     statsBody.replaceChildren();
     $('stats-empty').hidden=players.length>0;
     document.querySelector('.player-stat-table').hidden=players.length===0;
-    [...players].sort((a,b)=>intVal(b[order])-intVal(a[order])||String(a.nome).localeCompare(String(b.nome),'it'))
-      .forEach(p=>{
+    const sorted=[...players].sort((a,b)=>{
+      const av=a[statsSortKey],bv=b[statsSortKey];
+      const aMissing=av===null||av===undefined||av==='';
+      const bMissing=bv===null||bv===undefined||bv==='';
+      if(aMissing!==bMissing)return aMissing?1:-1;
+      let comparison=0;
+      if(['nome','ruolo'].includes(statsSortKey)){
+        comparison=String(av??'').localeCompare(String(bv??''),'it',{sensitivity:'base'});
+      }else{
+        const an=Number(av),bn=Number(bv);
+        comparison=Number.isFinite(an)&&Number.isFinite(bn)?an-bn:String(av??'').localeCompare(String(bv??''),'it',{numeric:true,sensitivity:'base'});
+      }
+      return comparison*statsSortDirection||String(a.nome||'').localeCompare(String(b.nome||''),'it',{sensitivity:'base'});
+    });
+    sorted.forEach(p=>{
         const tr=create('tr');
         const values=[p.numero??'—',null,p.ruolo||'—',showLineups?(p.presenze??0):'—',showEvents?(p.gol??0):'—',showEvents?(p.assist??0):'—',showEvents?(p.gialli??0):'—',showEvents?(p.rossi??0):'—',p.mvp??0];
         values.forEach((v,i)=>{
@@ -601,11 +629,13 @@
           }
           tr.appendChild(td);
         });statsBody.appendChild(tr);
-      });
+    });
+    updateStatsSortControls();
   }
-  document.querySelectorAll('[data-stats-sort]').forEach(btn=>btn.addEventListener('click',()=>{
-    document.querySelectorAll('[data-stats-sort]').forEach(b=>{const on=b===btn;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
-    renderStats(btn.dataset.statsSort);
+  document.querySelectorAll('.player-stat-table [data-stats-sort]').forEach(button=>button.addEventListener('click',()=>{
+    if(button.dataset.statsSort===statsSortKey)statsSortDirection*=-1;
+    else{statsSortKey=button.dataset.statsSort;statsSortDirection=1;}
+    renderStats();
   }));
   renderStats();
 

@@ -34,5 +34,5 @@
       if(player && typeof player==='object')delete player.voto;
     }
   }
-  try{await addScript('main.js?v=20261204-availability-both');}catch(e){console.error('Impossibile caricare main.js',e);}
+  try{await addScript('main.js?v=20261215-sortable-stats');}catch(e){console.error('Impossibile caricare main.js',e);}
 })();
